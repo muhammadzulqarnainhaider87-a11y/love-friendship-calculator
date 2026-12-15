@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love & Friendship Calculator</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    max-width: 420px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #555;
+}
+
+h1 { color: #e91e63; }
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+button {
+    background: #e91e63;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #d81b60;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ Love Calculator ❤️</h1>
+<p>دو لوگوں کے نام لکھیں اور نتیجہ دیکھیں!</p>
+
+<input id="name1" placeholder="پہلا نام لکھیں">
+
+<input id="name2" placeholder="دوسرا نام لکھیں">
+
+<br>
+
+<button onclick="calculate()">Check Result ❤️</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function calculate() {
+
+let a = document.getElementById("name1").value.trim();
+let b = document.getElementById("name2").value.trim();
+
+if (!a || !b) {
+    alert("براہ کرم دونوں نام لکھیں!");
+    return;
+}
+
+function score(text, salt) {
+    let hash = salt;
+    for (let i = 0; i < text.length; i++) {
+        hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+    }
+    return hash % 101;
+}
+
+let names = [a.toLowerCase(), b.toLowerCase()].sort();
+let combined = names.join("|");
+
+let love = score(combined, 17);
+let friendship = score(combined, 29);
+let trust = score(combined, 43);
+let understanding = score(combined, 61);
+
+document.getElementById("result").innerHTML =
+"❤️ محبت: " + love + "%<br><br>" +
+"🤝 دوستی: " + friendship + "%<br><br>" +
+"🥰 اعتماد: " + trust + "%<br><br>" +
+"💕 سمجھ بوجھ: " + understanding + "%<br><br>" +
+"✨ شکریہ! گیم کھیلنے کا لطف اٹھائیں۔";
+
+}
+
+</script>
+
+</body>
+</html>
